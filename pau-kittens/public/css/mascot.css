@@ -1,0 +1,173 @@
+.mascot .mc{display:none}
+:root:not([data-theme="dark"]) .mascot .mc-lt{display:block}
+:root[data-theme="dark"] .mascot .mc-dk{display:block}
+.mascot > img{display:none}
+.mc{position:relative;width:100%;max-width:9.4rem;aspect-ratio:465/537;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.mc-o{position:absolute;inset:0;transition:opacity .35s ease}
+.mascot .mc-o img{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.mc-body{position:absolute;inset:0;transform-origin:50% 100%}
+/* orejas: rotan sobre su base (oculta bajo la cabeza) */
+.mc-o .mc-el{transform-origin:23.7% 33.3%;z-index:1}.mc-o .mc-er{transform-origin:69.4% 33.3%;z-index:1}.mc-o .mc-hd{z-index:2}
+.mc-o.l{opacity:0}.mc.on .mc-o.l{opacity:1}.mc.on .mc-o.p{opacity:0}
+.mc-o .mc-lf{transform-origin:50% 92%}
+.mc-ll{display:none}.mc.on .mc-ll{display:inline}.mc.on .mc-lp{display:none}
+.mc.ear-l .mc-o .mc-el{animation:mc-earl .5s ease-in-out 2}
+.mc.ear-l .mc-o .mc-lf{animation:mc-tiltl .5s ease-in-out 2}.mc.ear-r .mc-o .mc-lf{animation:mc-tiltr .5s ease-in-out 2}.mc.ears .mc-o .mc-lf{animation:mc-tiltl .45s ease-in-out 3}
+.mc.ear-r .mc-o .mc-er{animation:mc-earr .5s ease-in-out 2}
+.mc.ears .mc-o .mc-el{animation:mc-earl .38s ease-in-out 4}
+.mc.ears .mc-o .mc-er{animation:mc-earr .38s ease-in-out 4;animation-delay:.08s}
+@keyframes mc-earl{0%,100%{rotate:0deg}35%{rotate:-5deg}70%{rotate:2deg}}
+@keyframes mc-tiltl{0%,100%{rotate:0deg}35%{rotate:-1.6deg}70%{rotate:.8deg}}
+@keyframes mc-tiltr{0%,100%{rotate:0deg}35%{rotate:1.6deg}70%{rotate:-.8deg}}
+@keyframes mc-earr{0%,100%{rotate:0deg}35%{rotate:5deg}70%{rotate:-2deg}}
+.mc.pat .mc-body{animation:mc-pat .9s ease-in-out}
+@keyframes mc-pat{0%,100%{scale:1;translate:0 0}25%{scale:1.03 .95;translate:0 1.5%}55%{scale:.99 1.02}80%{scale:1.01 .99}}
+.mc.boop .mc-body{animation:mc-boop .5s ease-out}
+@keyframes mc-boop{0%{scale:1}30%{scale:1.07 .91}60%{scale:.97 1.04}100%{scale:1}}
+.mc-eyes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.mc{--lc:#faf6f0}.mc-lt.on{--lc:#f0f1eb}.mc-dk{--lc:#f7eee2}
+.mc-lid{fill:url(#mc-lgl);transform-box:fill-box;transform-origin:50% 0;scale:1 0}
+.mc-dk .mc-lid{fill:url(#mc-lgd)}
+.mc-lash{fill:none;stroke:#6a4a50;stroke-width:4;stroke-linecap:round;opacity:0}
+.mc.blink .mc-lid{animation:mc-lid .55s ease-in-out}
+.mc.slow .mc-lid{animation:mc-lid 1.1s ease-in-out}
+.mc.blink .mc-lash{animation:mc-lash .55s ease-in-out}
+.mc.slow .mc-lash{animation:mc-lash 1.1s ease-in-out}
+@keyframes mc-lid{0%{scale:1 0;animation-timing-function:cubic-bezier(.5,0,.85,.6)}30%,44%{scale:1 1;animation-timing-function:cubic-bezier(.25,0,.4,1)}100%{scale:1 0}}
+@keyframes mc-lash{0%{opacity:0;translate:0 -36px;animation-timing-function:cubic-bezier(.5,0,.85,.6)}9%{opacity:1}30%,44%{opacity:1;translate:0 0;animation-timing-function:cubic-bezier(.25,0,.4,1)}88%{opacity:1}100%{opacity:0;translate:0 -36px}}
+.mc-hot{position:absolute;z-index:5;border:0;padding:0;background:transparent;cursor:pointer;border-radius:50%;outline-offset:2px}
+.mc-hot:focus-visible{outline:2px solid var(--pink,#e08aa8)}
+.mc-fx{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
+.mc-p{position:absolute;font-size:1.05rem;line-height:1;translate:-50% -50%;animation:mc-fly 1.1s ease-out forwards}
+@keyframes mc-fly{0%{opacity:0;scale:.3;transform:translate(0,0)}15%{opacity:1;scale:1.1}100%{opacity:0;scale:.9;transform:translate(var(--dx),var(--dy))}}
+@media (prefers-reduced-motion:reduce){
+ .mc *{animation-duration:.01s!important;animation-iteration-count:1!important}.mc-o{transition:none}
+}
+
+.mascot,.mascot .mc{overflow:visible}
+
+/* Mascota oscura */
+.mc-dk{aspect-ratio:375/433}
+.mc-dk .mc-el{transform-origin:20% 31.2%;z-index:1}.mc-dk .mc-er{transform-origin:82.7% 31.2%;z-index:1}.mc-dk .mc-hd{z-index:2}
+.mc-dk .mc-lash{stroke:#3b2a30}
+.mc-dk .mc-hl{fill:none;stroke:#3b2a30;stroke-width:4.5;stroke-linecap:round;opacity:0}
+/* estrella: aparece con rebote y pulso de brillo */
+.mc-dk .mc-st{z-index:3;opacity:0;scale:.2;transform-origin:49% 51%;transition:opacity .25s ease,scale .45s cubic-bezier(.3,1.6,.5,1)}
+.mc-dk.star .mc-st{opacity:1;scale:1;animation:mc-glow 2.4s ease-in-out .5s infinite}
+@keyframes mc-glow{0%,100%{filter:drop-shadow(0 0 0 rgba(120,190,255,0))}50%{filter:drop-shadow(0 0 7px rgba(120,190,255,.95))}}
+/* estado feliz: saltos, orejas en movimiento y ojos cerrados */
+.mc-dk.joy .mc-body{animation:mc-joy 1.9s ease-in-out}
+@keyframes mc-joy{0%,100%{translate:0 0;rotate:0deg}12%{translate:0 -5%;rotate:-2deg}24%{translate:0 0;scale:1.03 .96}36%{translate:0 -5%;rotate:2deg;scale:1}48%{translate:0 0;scale:1.03 .96}62%{translate:0 -3%;rotate:-1deg;scale:1}76%{translate:0 0}}
+.mc-dk.joy .mc-el{animation:mc-earl .26s ease-in-out 7}
+.mc-dk.joy .mc-er{animation:mc-earr .26s ease-in-out 7;animation-delay:.06s}
+.mc-dk.joy .mc-lid{animation:mc-lidj 1.9s ease-in-out}
+.mc-dk.joy .mc-lash{display:none}
+.mc-dk.joy .mc-hl{animation:mc-lashj 1.9s ease-in-out}
+@keyframes mc-lidj{0%,100%{scale:1 0}12%,82%{scale:1 1}}
+@keyframes mc-lashj{0%,100%{opacity:0}12%,82%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mc-dk .mc-st{transition:none}.mc-dk.star .mc-st{animation:none}}
+
+/* Extras de la mascota oscura */
+/* seguimiento del cursor: cabeza y orejas con distinta profundidad (parallax) */
+.mc-dk .mc-body{transform:translate(calc(var(--lx,0)*2.2%),calc(var(--ly,0)*1.4%)) rotate(calc(var(--lx,0)*2.2deg));transition:transform .3s ease-out}
+.mc-dk .mc-el,.mc-dk .mc-er{translate:calc(var(--lx,0)*-.7%) calc(var(--ly,0)*.5%)}
+.mc-dk .mc-hd,.mc-dk .mc-st,.mc-dk .mc-eyes{translate:calc(var(--lx,0)*-.7%) calc(var(--ly,0)*.5%)}
+.mc-dk .mc-eyes{overflow:visible}
+.mc-dk .mc-hot[data-h="star"]{border-radius:50%}
+.mc-dk:not(.star) .mc-hot[data-h="star"]{pointer-events:none}
+/* guiño al tocar la estrella */
+.mc-dk.wink .mc-lid.rw{animation:mc-lid .8s ease-in-out}.mc-dk.wink .mc-lash.rw{animation:mc-lash .8s ease-in-out}
+/* rotación de la estrella al tocarla */
+.mc-dk.star.spin .mc-st{animation:mc-spin .85s cubic-bezier(.3,1.3,.5,1),mc-glow 2.4s ease-in-out infinite}
+@keyframes mc-spin{0%{rotate:0deg;scale:1}40%{scale:1.45}100%{rotate:360deg;scale:1}}
+/* onda de luz (5 toques en la estrella) */
+.mc-ring{position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:3px solid rgba(150,205,255,.95);box-shadow:0 0 14px rgba(120,190,255,.9),inset 0 0 10px rgba(120,190,255,.6);animation:mc-ring .95s ease-out forwards}
+@keyframes mc-ring{0%{scale:.3;opacity:1}100%{scale:6.5;opacity:0}}
+/* mejillas: squash y sonrojo */
+.mc-bl{fill:#ff6f91;opacity:0;filter:blur(4px);transition:opacity .3s ease}
+.mc-dk.blush .mc-bl{opacity:.42}
+.mc-dk.squish .mc-body{animation:mc-squish .75s ease-in-out}
+@keyframes mc-squish{0%,100%{scale:1}20%{scale:1.09 .9}45%{scale:.96 1.06}70%{scale:1.03 .98}}
+.mc-dk.squish .mc-el{animation:mc-earl .4s ease-in-out 2}.mc-dk.squish .mc-er{animation:mc-earr .4s ease-in-out 2}
+.mc-dk.squish .mc-lid{animation:mc-lid .75s ease-in-out}.mc-dk.squish .mc-lash{animation:mc-lash .75s ease-in-out}
+/* estornudo: tras 3 toques seguidos en la nariz */
+.mc-dk.sneeze .mc-body{animation:mc-sneeze .9s ease-in-out}
+@keyframes mc-sneeze{0%,100%{translate:0 0;scale:1;rotate:0deg}22%{translate:0 3%;scale:1.02 .94}40%{translate:0 -6%;scale:.97 1.05;rotate:-4deg}58%{translate:0 -2%;rotate:3deg;scale:1}80%{translate:0 0;rotate:-1deg}}
+.mc-dk.sneeze .mc-lid{animation:mc-lidsn .9s ease-in-out}.mc-dk.sneeze .mc-lash{animation:mc-lashsn .9s ease-in-out}
+@keyframes mc-lidsn{0%,100%{scale:1 0}15%,75%{scale:1 1}}@keyframes mc-lashsn{0%,100%{opacity:0}15%,75%{opacity:1}}
+.mc-dk.sneeze .mc-el{animation:mc-earl .22s ease-in-out 3}.mc-dk.sneeze .mc-er{animation:mc-earr .22s ease-in-out 3}
+/* estado idle: duerme tras un periodo de inactividad */
+.mc-dk.sleep .mc-lid{scale:1 1;animation:none}.mc-dk.sleep .mc-lash{opacity:1;animation:none}
+.mc-dk.sleep .mc-body{animation:mc-breathe 3.6s ease-in-out infinite}
+@keyframes mc-breathe{0%,100%{scale:1}50%{scale:1.012 1.022}}
+.mc-dk.sleep .mc-el{rotate:-4deg}.mc-dk.sleep .mc-er{rotate:4deg}
+.mc-dk.sleep .mc-st{opacity:.65;animation:none}
+.mc-dk.startle .mc-body{animation:mc-startle .55s ease-out}
+@keyframes mc-startle{0%{translate:0 0;scale:1}30%{translate:0 -8%;scale:.95 1.07}60%{translate:0 0;scale:1.04 .96}100%{translate:0 0;scale:1}}
+@media (prefers-reduced-motion:reduce){.mc-dk .mc-body{transition:none}.mc-ring{display:none}}
+
+/* Extras de la mascota clara (normal y con traje) */
+.mc-lt .mc-body{transform:translate(calc(var(--lx,0)*2.2%),calc(var(--ly,0)*1.4%)) rotate(calc(var(--lx,0)*2.2deg));transition:transform .3s ease-out}
+.mc-lt .mc-el,.mc-lt .mc-er{translate:calc(var(--lx,0)*-.7%) calc(var(--ly,0)*.5%)}
+.mc-lt .mc-hd,.mc-lt .mc-lf,.mc-lt .mc-eyes{translate:calc(var(--lx,0)*-.7%) calc(var(--ly,0)*.5%)}
+.mc-lt .mc-eyes{overflow:visible}
+/* zonas del traje: interactivas solo con el traje activo */
+.mc-lt:not(.on) .mc-hot[data-h="tri"],.mc-lt:not(.on) .mc-hot[data-h="shield"],.mc-lt:not(.on) .mc-hot[data-h="sword"]{pointer-events:none}
+.mc-lt .mc-hot[data-h="tri"],.mc-lt .mc-hot[data-h="shield"]{border-radius:50%}
+.mc-lt.on .mc-hot[data-h="head"]{height:10%}
+/* mejillas */
+.mc-lt.blush .mc-bl{opacity:.4}
+.mc-lt.squish .mc-body{animation:mc-squish .75s ease-in-out}
+.mc-lt.squish .mc-el{animation:mc-earl .4s ease-in-out 2}.mc-lt.squish .mc-er{animation:mc-earr .4s ease-in-out 2}
+.mc-lt.squish .mc-lid{animation:mc-lid .75s ease-in-out}.mc-lt.squish .mc-lash{animation:mc-lash .75s ease-in-out}
+/* ronroneo: vibración con ojos cerrados */
+.mc-lt.purr .mc-body{animation:mc-purr .11s linear 17}
+@keyframes mc-purr{0%,100%{translate:-.5% 0}50%{translate:.5% .3%}}
+.mc-lt.purr .mc-lid{animation:mc-lidj 1.9s ease-in-out}.mc-lt.purr .mc-lash{animation:mc-lashj 1.9s ease-in-out}
+/* baile: 3 toques seguidos en la cabeza */
+.mc-lt.dance .mc-body{animation:mc-dance 2.3s ease-in-out}
+@keyframes mc-dance{0%,100%{translate:0 0;rotate:0deg}10%{translate:-3% -4%;rotate:-6deg}22%{translate:0 0;rotate:0deg}34%{translate:3% -4%;rotate:6deg}46%{translate:0 0;rotate:0deg}58%{translate:-3% -5%;rotate:-7deg}70%{translate:3% -5%;rotate:7deg}84%{translate:0 -2%;rotate:0deg}}
+.mc-lt.dance .mc-el{animation:mc-earl .3s ease-in-out 7}.mc-lt.dance .mc-er{animation:mc-earr .3s ease-in-out 7}
+.mc-lt.dance .mc-lid{animation:mc-lidj 2.3s ease-in-out}.mc-lt.dance .mc-lash{animation:mc-lashj 2.3s ease-in-out}
+/* traje: brillo dorado y pose */
+.mc-lt.glow .mc-lf{animation:mc-gold 1.3s ease-in-out}
+@keyframes mc-gold{0%,100%{filter:drop-shadow(0 0 0 rgba(255,215,90,0))}35%,60%{filter:drop-shadow(0 0 9px rgba(255,215,90,.95)) brightness(1.08)}}
+.mc-lt.pose .mc-body{animation:mc-hero 1.2s ease-in-out}
+@keyframes mc-hero{0%,100%{translate:0 0;rotate:0deg;scale:1}25%{translate:-3% -3%;rotate:-5deg;scale:1.06}60%{translate:-3% -3%;rotate:-5deg;scale:1.06}80%{translate:0 0;rotate:1deg;scale:1}}
+/* mirada espontánea */
+.mc.look .mc-body{animation:mc-look 1.9s ease-in-out}
+@keyframes mc-look{0%,100%{translate:0 0;rotate:0deg}25%,40%{translate:-3.5% 0;rotate:-4deg}65%,80%{translate:3.5% 0;rotate:4deg}}
+/* sueño y sobresalto al despertar */
+.mc-lt.sleep .mc-lid{scale:1 1;animation:none}.mc-lt.sleep .mc-lash{opacity:1;animation:none}
+.mc-lt.sleep .mc-body{animation:mc-breathe 3.6s ease-in-out infinite}
+.mc-lt.sleep .mc-el{rotate:-4deg}.mc-lt.sleep .mc-er{rotate:4deg}
+.mc-lt.startle .mc-body{animation:mc-startle .55s ease-out}
+@media (prefers-reduced-motion:reduce){.mc-lt .mc-body{transition:none}}
+
+/* Ojos que miran, ojos enojados y más */
+.mc-eyw{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mascot .mc-eyw .mc-eyi{position:absolute;inset:0;width:100%;height:100%;max-width:none;translate:calc(var(--ex,0)*var(--gx,1.5%)) calc(var(--ey,0)*var(--gy,.6%));transition:translate .12s ease-out}
+.mc-lt .mc-eyw,.mc-dk .mc-eyw{translate:calc(var(--lx,0)*-.7%) calc(var(--ly,0)*.5%)}
+.mc-ang{opacity:0;translate:0 -9px;transition:opacity .14s ease,translate .14s ease}
+.mc.angry .mc-ang{opacity:1;translate:0 0}
+.mc-angf{fill:var(--lc)}
+.mc-angl{fill:none;stroke:#3b2a30;stroke-width:6;stroke-linecap:round}
+/* enojo: temblor, orejas hacia atrás y rubor */
+.mc.angry .mc-body{animation:mc-shake .08s linear infinite}
+@keyframes mc-shake{0%,100%{translate:0 0}25%{translate:-1.1% .3%}75%{translate:1.1% -.3%}}
+.mc.angry.mc-lt .mc-el,.mc.angry.mc-dk .mc-el{rotate:-9deg}.mc.angry.mc-lt .mc-er,.mc.angry.mc-dk .mc-er{rotate:9deg}
+.mc.angry .mc-o,.mc.angry .mc-eyes{filter:sepia(.3) saturate(1.9) hue-rotate(-20deg)}
+.mc-angf{filter:blur(1.6px)}
+.mc-o,.mc-eyes{transition:opacity .35s ease,filter .2s ease}
+/* orejas orientadas ligeramente hacia el cursor */
+.mc-lt .mc-el,.mc-lt .mc-er,.mc-dk .mc-el,.mc-dk .mc-er{rotate:calc(var(--lx,0)*1.5deg)}
+/* ronroneo (variante oscura) */
+.mc-dk.purr .mc-body{animation:mc-purr .11s linear 17}
+.mc-dk.purr .mc-lid{animation:mc-lidj 1.9s ease-in-out}.mc-dk.purr .mc-lash{display:none}.mc-dk.purr .mc-hl{animation:mc-lashj 1.9s ease-in-out}
+/* bostezo previo al sueño */
+.mc.yawn .mc-body{animation:mc-yawn 1.9s ease-in-out}
+@keyframes mc-yawn{0%,100%{translate:0 0;scale:1;rotate:0deg}35%,60%{translate:0 -3%;scale:.97 1.07;rotate:-3deg}}
+.mc.yawn .mc-lid{animation:mc-lidyawn 1.9s ease-in-out}.mc.yawn .mc-lash{animation:mc-lashyawn 1.9s ease-in-out}
+@keyframes mc-lidyawn{0%,100%{scale:1 0}22%,68%{scale:1 1}}@keyframes mc-lashyawn{0%,100%{opacity:0}22%,68%{opacity:1}}
+.mc-dk.yawn .mc-el{animation:mc-earl .5s ease-in-out 3}
+@media (prefers-reduced-motion:reduce){.mc-eyi{transition:none}}

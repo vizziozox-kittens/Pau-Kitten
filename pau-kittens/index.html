@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pau &amp; Kittens · Productos personalizados con amor</title>
+  <meta name="description" content="Pau &amp; Kittens: pines, llaveros, tazas, termos, stickers, tote bags y más. Diseña tu producto en 3D con tus propias imágenes y recíbelo en toda México.">
+  <meta name="theme-color" content="#ff5fa2">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pau &amp; Kittens">
+  <meta property="og:title" content="Pau &amp; Kittens · Productos personalizados con amor">
+  <meta property="og:description" content="Diseña tus pines, tazas, stickers y más en 3D y recíbelos en toda México.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Las fuentes se cargan sin bloquear: la pantalla de carga aparece al instante y el texto cambia de fuente cuando llegan -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
+  <!-- Modo claro/oscuro: se aplica antes de pintar (sin parpadeo) -->
+  <script src="/js/theme.js"></script>
+
+  <!-- Pantalla de carga + barra de progreso: va en línea para verse al instante, antes de que cargue React -->
+  <style id="boot-css">
+    html.sp-on { overflow: hidden; }
+    #splash { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; background: #fff; transition: opacity .45s ease, visibility .45s; }
+    :root[data-theme="dark"] #splash { background: #0b1a36; }
+    #splash.out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .sp-in { display: grid; justify-items: center; gap: 1.5rem; padding: 0 24px; text-align: center; }
+    .sp-logo { width: min(46vw, 190px); height: auto; animation: spIn .6s cubic-bezier(.2, .8, .2, 1) both, spBeat 1.9s ease-in-out .6s infinite; }
+    .sp-bar { width: min(46vw, 190px); height: 3px; border-radius: 3px; background: rgba(74, 168, 255, .2); overflow: hidden; }
+    .sp-bar i { display: block; height: 100%; width: 40%; border-radius: 3px; background: linear-gradient(90deg, #ff5fa2, #4aa8ff); animation: spBar 1.15s ease-in-out infinite; }
+    .sp-msg { margin: 0; max-width: 19rem; font: 600 .85rem/1.45 Nunito, system-ui, sans-serif; color: #7d8cb3; animation: spIn .4s both; }
+    .sp-msg[hidden], .sp-retry[hidden] { display: none; }
+    .sp-retry { border: 0; border-radius: 999px; padding: .55rem 1.3rem; background: #ff5fa2; color: #fff; font: 800 .85rem Nunito, system-ui, sans-serif; cursor: pointer; animation: spIn .4s both; }
+    .sp-foot { position: absolute; bottom: max(26px, env(safe-area-inset-bottom)); font: 700 .72rem Nunito, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #9aa8c7; }
+    @keyframes spIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+    @keyframes spBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes spBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    /* barra fina arriba al cambiar de página */
+    #topbar { position: fixed; left: 0; top: 0; height: 3px; width: 0; z-index: 99998; background: linear-gradient(90deg, #ff5fa2, #4aa8ff); box-shadow: 0 0 8px rgba(255, 95, 162, .5); opacity: 0; pointer-events: none; }
+    #topbar.on { opacity: 1; width: 82%; transition: width 8s cubic-bezier(.1, .6, .2, 1); }
+    #topbar.done { opacity: 0; width: 100%; transition: width .2s ease, opacity .35s ease .2s; }
+    #view.is-loading { opacity: .55; pointer-events: none; transition: opacity .2s; }
+    .route-err { max-width: 28rem; margin: 12vh auto; text-align: center; padding: 0 20px; }
+    .route-err h2 { margin: 0 0 .4rem; }
+    .skip-link { position: absolute; left: 12px; top: -60px; z-index: 100000; padding: .6rem 1rem; border-radius: 999px; background: #ff5fa2; color: #fff; font: 800 .85rem Nunito, system-ui, sans-serif; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
+    @media (prefers-reduced-motion: reduce) { .sp-logo, .sp-bar i { animation: none; } .sp-bar i { width: 100%; opacity: .6; } #splash { transition: none; } }
+  </style>
+  <script>
+    (function () {
+      var d = document, h = d.documentElement, t0 = Date.now(), done = false;
+      h.classList.add('sp-on');
+      // Se llama cuando la primera página ya está lista. Se deja visible un mínimo de 0.5 s para que no parpadee.
+      window.__splashHide = function () {
+        if (done) return; done = true;
+        var s = d.getElementById('splash');
+        if (!s) { h.classList.remove('sp-on'); return; }
+        setTimeout(function () { s.classList.add('out'); h.classList.remove('sp-on'); setTimeout(function () { s.remove(); }, 600); }, Math.max(0, 500 - (Date.now() - t0)));
+      };
+      // Si el servidor está "dormido" (plan gratuito) tarda más: se avisa con un texto y luego se ofrece reintentar.
+      setTimeout(function () { var m = d.querySelector('.sp-msg'); if (m && !done) m.hidden = false; }, 6000);
+      setTimeout(function () { var r = d.querySelector('.sp-retry'); if (r && !done) r.hidden = false; }, 25000);
+      setTimeout(function () { if (!done) window.__splashHide(); }, 45000);   // seguro: nunca se queda pegada
+    })();
+  </script>
+  <script src="/js/responsive.js" defer></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/fx.css">
+  <link rel="stylesheet" href="/css/mascot.css">
+  <link rel="stylesheet" href="/css/socials.css">
+  <link rel="stylesheet" href="/css/suggest.css">
+  <link rel="stylesheet" href="/css/toggle.css">
+</head>
+
+<body>
+  <noscript><p style="margin:0;padding:12px 16px;background:#fff3cd;color:#664d03;font:600 .9rem Nunito,system-ui,sans-serif;text-align:center">Para usar la tienda necesitas activar JavaScript en tu navegador.</p></noscript>
+  <div id="splash" role="status" aria-live="polite" aria-label="Cargando Pau &amp; Kittens">
+    <div class="sp-in">
+      <img class="sp-logo" src="/img/logo.svg" alt="Pau &amp; Kittens" width="190" height="92">
+      <div class="sp-bar" aria-hidden="true"><i></i></div>
+      <p class="sp-msg" hidden>Despertando la tienda, un momento…</p>
+      <button type="button" class="sp-retry" hidden onclick="location.reload()">Reintentar</button>
+    </div>
+    <div class="sp-foot">Hecho con amor</div>
+  </div>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
